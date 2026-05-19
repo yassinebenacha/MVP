@@ -1,0 +1,40 @@
+# Multilingual Noise Cleaner Configuration
+
+# Model settings
+model_name: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+device: "cpu"  # "cuda" if GPU available
+batch_size: 32
+
+# Segmentation
+segmentation_mode: "line"  # "line" or "block"
+ignore_empty_segments: true
+
+# Regex filtering
+regex_filter:
+  remove_urls: true
+  remove_emails: true
+  remove_separators: true
+  remove_markdown_fences: true
+  remove_standalone_symbols: true
+  remove_repeated_punctuation: true
+
+# UMAP dimensionality reduction
+umap:
+  n_components: 15
+  n_neighbors: 15
+  min_dist: 0.1
+  metric: "cosine"
+  random_state: 42
+
+# HDBSCAN clustering
+hdbscan:
+  min_cluster_size: 3
+  min_samples: null  # defaults to min_cluster_size
+  metric: "euclidean"
+
+# Classification
+classification:
+  small_cluster_threshold: 3  # clusters smaller than this are considered noise
+
+# Reproducibility
+random_seed: 42
