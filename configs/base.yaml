@@ -15,11 +15,13 @@ regex_filter:
   remove_emails: true
   remove_separators: true
   remove_markdown_fences: true
+  remove_markdown_images: true      #
   remove_standalone_symbols: true
   remove_repeated_punctuation: true
 
 # UMAP dimensionality reduction
 umap:
+  enabled: true #false
   n_components: 15
   n_neighbors: 15
   min_dist: 0.1

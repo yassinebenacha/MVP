@@ -13,6 +13,8 @@ _SEPARATOR = re.compile(r"^\s*[-_=*~]{3,}\s*$")
 _MD_FENCE = re.compile(r"^\s*```.*$")
 _STANDALONE_SYMBOL = re.compile(r"^\s*[^\w\s]{1,3}\s*$", re.UNICODE)
 _REPEATED_PUNCT = re.compile(r"^\s*([!?.,#@$%^&*]){4,}\s*$")
+# Nouvelle Regex pour détecter une ligne contenant uniquement une image Markdown
+_MD_IMAGE = re.compile(r"^\s*!\[.*?\]\(\s*\S+\s*\)\s*$")
 
 
 def apply_regex_phase1(segments: list[Segment], config: RegexConfig) -> FilterResult:
@@ -51,6 +53,8 @@ def _match_noise_rule(text: str, config: RegexConfig) -> str | None:
         return "separator_line"
     if config.remove_markdown_fences and _MD_FENCE.match(text):
         return "markdown_fence"
+    if config.remove_markdown_images and _MD_IMAGE.match(text):
+        return "markdown_image"
     if config.remove_repeated_punctuation and _REPEATED_PUNCT.match(text):
         return "repeated_punctuation_banner"
     if config.remove_standalone_symbols and _STANDALONE_SYMBOL.match(text):

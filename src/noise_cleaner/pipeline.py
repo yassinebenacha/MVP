@@ -100,9 +100,15 @@ class NoiseCleaningPipeline:
             "Stage 3 (embedding): shape=%s", emb_result.embeddings.shape
         )
 
-        # Stage 4: UMAP
-        reduced = self.reducer.fit_transform(emb_result.embeddings)
-        logger.info("Stage 4 (UMAP): shape=%s", reduced.shape)
+        # Stage 4: Optional UMAP
+        if self.config.umap.enabled:
+            reduced = self.reducer.fit_transform(emb_result.embeddings)
+            reduction_method = "umap"
+            logger.info("Stage 4 (UMAP): shape=%s", reduced.shape)
+        else:
+            reduced = emb_result.embeddings
+            reduction_method = "none"
+            logger.info("Stage 4 (UMAP skipped): shape=%s", reduced.shape)
 
         # Stage 5: HDBSCAN
         cluster_result = self.clusterer.fit_predict(reduced, kept)
@@ -130,6 +136,7 @@ class NoiseCleaningPipeline:
             "n_noise": cluster_result.n_noise,
             "cluster_sizes": cluster_result.cluster_sizes,
             "dominant_cluster": classification.dominant_cluster,
+            "reduction_method": reduction_method,
         }
 
         return PipelineResult(

@@ -14,6 +14,7 @@ class RegexConfig(BaseModel):
     remove_urls: bool = True
     remove_emails: bool = True
     remove_separators: bool = True
+    remove_markdown_images: bool = True
     remove_markdown_fences: bool = True
     remove_standalone_symbols: bool = True
     remove_repeated_punctuation: bool = True
@@ -22,6 +23,7 @@ class RegexConfig(BaseModel):
 class UmapConfig(BaseModel):
     """UMAP dimensionality reduction parameters."""
 
+    enabled: bool = True
     n_components: int = 15
     n_neighbors: int = 15
     min_dist: float = 0.1
